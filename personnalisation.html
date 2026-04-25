@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tempo – Custom Veste</title>
+  <link rel="stylesheet" href="personnalisation.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jscolor/2.0.4/jscolor.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="logo">Tempo</div>
+  <nav>
+    <a href="index.html">Accueil</a>
+    <a href="index-collections.html">Collection</a>
+    <a href="personnalisation.html" class="active">Personnalisation</a>
+  </nav>
+</header>
+
+<div class="page-layout">
+
+  <!-- LISTE DES VÊTEMENTS -->
+  <aside class="products-sidebar">
+    <h2>Collection</h2>
+    <p class="sidebar-note">
+      Pièces inspirées des rythmes chromatiques de Doris Marten.
+    </p>
+    <div class="product-list">
+      <div class="product-item active" data-product="0" data-img="Veste_Light'n'Lines.jpg">
+        <img src="Veste_Light'n'Lines.jpg" alt="">
+        <span>Veste « Light’n’Lines »</span>
+      </div>
+      <div class="product-item" data-product="1" data-img="Veste_Grid.jpg">
+        <img src="Veste_Grid.jpg" alt="">
+        <span>Veste « Grid »</span>
+      </div>
+      <div class="product-item" data-product="2" data-img="Veste_Sound_and_Vision.jpg">
+        <img src="Veste_Sound_and_Vision.jpg" alt="">
+        <span>Veste « Sound and Vision »</span>
+      </div>
+      
+    </div>
+  </aside>
+
+  <!-- ZONE PRINCIPALE : CUSTOMISATION -->
+  <div class="layout">
+
+    <!-- PANEL GAUCHE : CONTROLES -->
+    <aside class="sidebar">
+      <h1>Custom Veste</h1>
+      <p>
+        Choisis un modèle, puis personnalise ses zones avec des couleurs
+        inspirées des compositions de Doris Marten.
+      </p>
+
+      <div class="section">
+        <h3>Zones</h3>
+        <button class="zone-btn active" data-zone="zone1">Col / Capuche</button>
+        <button class="zone-btn" data-zone="zone2">Taille</button>
+        <button class="zone-btn" data-zone="zone3">Manche</button>
+        <p class="hint">
+          
+        </p>
+      </div>
+
+      <div class="section">
+        <h3>Couleurs rapides</h3>
+        <div class="color-list">
+          <div class="color" data-hex="#ff5c7a" style="background:#ff5c7a"></div>
+          <div class="color" data-hex="#ffb86c" style="background:#ffb86c"></div>
+          <div class="color" data-hex="#4dd0ff" style="background:#4dd0ff"></div>
+          <div class="color" data-hex="#9b5cff" style="background:#9b5cff"></div>
+          <div class="color" data-hex="#ffffff" style="background:#ffffff; border:1px solid #ccc"></div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h3>Color picker</h3>
+        <input
+          id="color-picker"
+          class="jscolor {onFineChange:'changeColor(this)'}"
+          value="ff5c7a">
+      </div>
+
+      
+    </aside>
+
+    <!-- APERCU PRODUIT -->
+    <main class="preview">
+      <div id="product-container">
+        <!-- Image de base (changée dynamiquement) -->
+        <img id="product-img" src="Veste_Light'n'Lines.jpg" alt="Veste">
+
+        <!-- 3 SVG indépendants, par-dessus l'image -->
+        <svg id="product-svg1" class="model-0" viewBox="0 0 1200 1200">
+          <path class="zone1"
+                d="M94.61 174.33s11.48-81.13 22.43-84.52c6 1.04 8.61 0 8.61 0s45.65-51.13 46.96-56.61c-2.09-3.39-12.78-20.61-17.74-22.17s35.74-12 37.57-10.96 8.09.52 11.48 21.91 33.13 45.91 37.57 46.43c3.13 4.17 0 7.3 0 7.3s-44.26 54.52-72.74 69.91-74.13 28.7-74.13 28.7ZM.44 115.77s4.96 15.91 0 21.91 32.75 55.04 75.39 42c7.04-7.04 8.35-7.3 8.35-7.3s-44.22-63.26-35.22-67.57-27.78 16.43-31.7 12.91c-4.7.98-12.52.78-15.07-1.76-2.2-.72-1.76-.2-1.76-.2Z"
+                fill="#ff5c7a"
+                transform="translate(150, 250)" />
+        </svg>
+
+        <svg id="product-svg2" class="model-0" viewBox="0 0 1200 1200">
+          <path class="zone2"
+                d="M141.91 56.32v82.96S20.87 112.14 6.78 79.79 4.92 0 4.92 0-.7 43.19 136.64 54.54zM388.25 135.02l-11.74-77.48S544.25 23.37 561.86 9.67c18-4.1 21.13-4.1 21.13-4.1s-36.78 78.06-38.74 82.76-133.43 48.78-153.78 46.7h-2.22Z"
+                fill="#ffb86c"
+                transform="translate(250, 500)" />
+        </svg>
+
+        <svg id="product-svg3" class="model-0" viewBox="0 0 1200 1200">
+          <path class="zone3"
+                d="M627.45 89.5s-3.72-12.52 0-13.3 35.41-68.28 34.63-68.67 77.87 8.22 106.04 80.61c-37.76 38.15-46.76 75.72-46.76 75.72l-17.02 3.52s12.91-19.17-3.91-29.35c-15.07-15.65-58.7-48.52-68.28-47.15-3.52-1.76-4.7-1.37-4.7-1.37ZM38.73 168.93s-10.57-2.35-14.09-15.65 8.61-59.87-18-71.22S39.12-13.42 81.39 1.84c-4.7 25.83-8.68 66.82 0 78.65-4.7 7.04-44.22 34.04-45.39 58.3-.9 17.59 2.74 30.13 2.74 30.13Z"
+                fill="#4dd0ff"
+                transform="translate(-50, 600)" />
+        </svg>
+
+        <svg id="product-svg4" class="model-1" viewBox="0 0 1200 1200">
+          <path class="zone2"
+                d="M12.53 0S-5.43 23.65 1.65 52.83s81.15 81.67 91.86 85.12c2.94-20.37 5.4-79.38 11.18-82.83C81.72 44.68 32.34 24.22 13.35.73zM336.37 69.29C361.06 74.3 552.2 12.14 552.2 12.14s22.79 58.88 23.83 65.09S346.39 157 346.39 157L334.3 69.12z"
+                fill="#4dd0ff"
+                transform="translate(-50, 600)" />
+        </svg>
+
+        <svg id="product-svg5" class="model-1" viewBox="0 0 1200 1200">
+          <path class="zone3"
+                d="M24.36 127.56S7.74 77.29 1.05 76.4 21.38-8.16 69.17.65c-10.23 24.99-6.09 42.09-6.09 42.09S12.19 91.69 25.14 125.1c-.69 2.17-.78 2.46-.78 2.46M596.92 94.59s84.69 65.65 83.27 88.58c10.88.52 11.65-1.81 11.65-1.81s38.59-61.9 42.99-59.7 12.3-3.76 12.3-3.76-12.69-50.24-110.2-92.33c-6.02 3.05-7.51 6.36-7.51 6.36s-28.79 45.73-25.23 40.08-12.52 20.2-12.52 20.2 4.45 1.17 4.62 2.03c.31.17.63.36.63.36Z"
+                fill="#4dd0ff"
+                transform="translate(-50, 600)" />
+        </svg>
+
+        <svg id="product-svg6" class="model-2" viewBox="0 0 1200 1200">
+          <path class="zone1"
+                d="M247.47 12.98s104.89-35.61 123.02 11.14c26.81 41.31 29.27 47.91 29.27 47.91s6.86 43.25 7.12 68.89c-26.16-.26-31.99-2.98-31.99-2.98s-63.67 15.88-82.66 14.16c-13.29 19.68-118.88 124.83-234.22 37.99-35.57-.86-55.94 9.15-55.94 9.15s-2.78-24.69 1.36-28.64c-8.03-17.87.52-38.72.52-38.72s-16.4-43.4 17.78-53.5c1.13 4.52.91 10.29 1.25 12.09 66.57 25.79 50.01-44.42 64.2 38.19 15.92 1.93 27.21.62 63.92-8.58 53.07-12.47 110.4-20.07 96.18-46.13-11.7-23.59-12.22-22.81-19.95-45.21 15.19-15.19 20.14-15.76 20.14-15.76"
+                fill="#4dd0ff"
+                transform="translate(-50, 600)" />
+        </svg>
+
+        <svg id="product-svg7" class="model-2" viewBox="0 0 1200 1200">
+          <path class="zone3"
+                d="M328.34 398.3s38.6 14.11 23.02 26.41c7.98-.11 8.77-2.79 13.08-16.48 10.15-6.79 15.11-13.22 15.11-13.22s6.66-22.91 8.13-23.65 15.86-17.61 14.22-21.05c1.02-4.97 5.47-39.11 5.47-39.11s12.53-36.64 10.42-49.13c.98-13.17 4.89-34.16 4.89-34.16s-12.94-92.92-26.49-124.23C384.53 72.36 366.69 17 354.51 0c8.75 73.36 20.62 112.28 40.78 192.94-6.44 36.08-57.49 203.2-65.99 198.57l-.98 6.79ZM8.65 275.13s-6.32 16.85 14.3 21.07c-1.66 18.21 5.87 27.39 5.87 27.39l25.73 55.23s-33.86 13.84-25.43 34.31c-12.19 0-11.74-18.51-11.74-18.51s.15 3.61-8.13-10.53C1.58 376.85 0 372.11 0 372.11s-.15-12.87 10.99-20.84c-5.94-12.64-1.35-25.88-1.35-25.88s-8.28-6.55-1.96-48.98c.63-.91.98-1.28.98-1.28Z"
+                fill="#4dd0ff"
+                transform="translate(-50, 600)" />
+        </svg>
+
+        <!-- halo / illusion autour du produit -->
+        <div class="optical-halo"></div>
+      </div>
+      <p class="preview-note">
+        Les zones vectorielles sont pensées comme des fragments de compositions :
+        bandes, masses colorées, rythmes – clin d’œil à Doris Marten.
+      </p>
+    </main>
+
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

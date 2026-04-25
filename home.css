@@ -1,0 +1,311 @@
+:root {
+  --bg: #050509;
+  --bg-alt: #0b0b12;
+  --accent: #ff5c7a;
+  --accent-2: #4dd0ff;
+  --text: #f5f5f7;
+  --muted: #a0a0b5;
+  --border-soft: rgba(255, 255, 255, 0.08);
+  --radius-lg: 24px;
+  --radius-md: 16px;
+  --shadow-soft: 0 24px 60px rgba(0, 0, 0, 0.6);
+  --transition-fast: 0.25s ease-out;
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: radial-gradient(circle at top, #151528 0, #050509 55%);
+  color: var(--text);
+  font-family: var(--font-sans);
+}
+
+body {
+  min-height: 100vh;
+}
+
+/* Header */
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 7vw;
+  backdrop-filter: blur(18px) saturate(140%);
+  background: linear-gradient(
+    to bottom,
+    rgba(5, 5, 9, 0.9),
+    rgba(5, 5, 9, 0.6),
+    transparent
+  );
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.logo {
+  font-size: 1.4rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.nav a {
+  margin-left: 24px;
+  text-decoration: none;
+  color: var(--muted);
+  font-size: 0.95rem;
+  position: relative;
+  padding-bottom: 4px;
+  transition: color var(--transition-fast);
+}
+
+.nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 1px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  transition: width var(--transition-fast);
+}
+
+.nav a:hover {
+  color: var(--text);
+}
+
+.nav a:hover::after {
+  width: 100%;
+}
+
+/* Hero */
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 48px;
+  padding: 80px 7vw 40px;
+  align-items: center;
+}
+
+.hero-content h1 {
+  font-size: clamp(3rem, 5vw, 4.5rem);
+  margin: 0 0 16px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.hero-content p {
+  max-width: 480px;
+  color: var(--muted);
+  line-height: 1.6;
+  margin-bottom: 28px;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 26px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: radial-gradient(circle at top left, var(--accent) 0, #1b1b2a 45%, #050509 100%);
+  color: var(--text);
+  text-decoration: none;
+  font-size: 0.95rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  box-shadow: var(--shadow-soft);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.8);
+  background: radial-gradient(circle at top left, var(--accent-2) 0, #1b1b2a 45%, #050509 100%);
+}
+
+/* Hero visual – illusions d’optique */
+
+.hero-visual {
+  display: flex;
+  justify-content: center;
+}
+
+.optical-card {
+  position: relative;
+  width: 320px;
+  height: 420px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: radial-gradient(circle at 10% 0, #2a2a4a 0, #050509 60%);
+  border: 1px solid var(--border-soft);
+  box-shadow: var(--shadow-soft);
+  padding: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.optical-stripes {
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.06) 0,
+    rgba(255, 255, 255, 0.06) 2px,
+    transparent 2px,
+    transparent 8px
+  );
+  mix-blend-mode: screen;
+  transform: translateX(0);
+  animation: stripes-shift 10s linear infinite;
+}
+
+.optical-circle {
+  position: relative;
+  width: 220px;
+  height: 280px;
+  border-radius: 120px;
+  background:
+    conic-gradient(
+      from 0deg,
+      #ff5c7a,
+      #ffb86c,
+      #4dd0ff,
+      #9b5cff,
+      #ff5c7a
+    );
+  mask-image: radial-gradient(circle at 50% 50%, transparent 0, transparent 40%, black 41%);
+  filter: blur(0.4px) contrast(1.1);
+  transform: scale(1);
+  animation: pulse 6s ease-in-out infinite;
+}
+
+.optical-caption {
+  position: absolute;
+  bottom: 16px;
+  left: 18px;
+  right: 18px;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--muted);
+}
+
+/* About */
+
+.about {
+  padding: 40px 7vw 20px;
+  max-width: 800px;
+}
+
+.about h2 {
+  font-size: 1.6rem;
+  margin-bottom: 12px;
+}
+
+.about p {
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+/* Highlight grid */
+
+.highlight-grid {
+  padding: 20px 7vw 60px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 24px;
+}
+
+.highlight-card {
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, rgba(255, 92, 122, 0.08), rgba(77, 208, 255, 0.04));
+  border: 1px solid var(--border-soft);
+  padding: 18px 20px;
+  backdrop-filter: blur(12px);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
+}
+
+.highlight-card h3 {
+  margin-top: 0;
+  margin-bottom: 8px;
+  font-size: 1.05rem;
+}
+
+.highlight-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.highlight-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-soft);
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+/* Footer */
+
+.footer {
+  padding: 20px 7vw 30px;
+  border-top: 1px solid var(--border-soft);
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+/* Animations */
+
+@keyframes stripes-shift {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-40px);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+    filter: blur(0.4px) contrast(1.1);
+  }
+  50% {
+    transform: scale(1.04);
+    filter: blur(0.8px) contrast(1.25);
+  }
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: 1fr;
+    padding-top: 60px;
+  }
+
+  .hero-visual {
+    order: -1;
+  }
+
+  .header {
+    padding-inline: 5vw;
+  }
+
+  .hero,
+  .about,
+  .highlight-grid,
+  .footer {
+    padding-inline: 5vw;
+  }
+}
